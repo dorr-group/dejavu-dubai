@@ -532,7 +532,7 @@ window.FEED = [
 "pinned": true
 }
 ];
-window.STORIES = [{"name": "Yalda", "img": "ST_S09_yalda_countdown.jpg"}, {"name": "Nights", "img": "ST_S05_tonight_timeline.jpg"}, {"name": "Tapes", "img": "ST_S06_tapes_tonight.jpg"}, {"name": "Mornings", "img": "ST_S01_good_morning.jpg"}, {"name": "Celebrate", "img": "ST_S13_celebrating.jpg"}, {"name": "Chef's Notes", "img": "ST_S08_chefs_tip.jpg"}, {"name": "Requests", "img": "ST_S04_guess_the_dish.jpg"}];
+window.STORIES = [{"name": "Yalda", "imgs": ["ST4_Y01_new_moon.jpg", "ST4_Y02_longest_table.jpg", "ST4_Y03_one_beat.jpg", "ST4_Y04_remixed.jpg", "ST4_Y05_ask_hafez.jpg", "ST4_Y06_float.jpg", "ST4_Y07_your_table.jpg", "ST4_Y08_on_the_table.jpg", "ST4_Y09_last_tables.jpg"], "img": "HL4_Yalda.jpg"}, {"name": "Nights", "imgs": ["ST4_N01_request_a_song.jpg", "ST4_N02_tonight.jpg", "ST4_N03_girls_night.jpg", "ST4_N04_rate.jpg", "ST4_N05_arrival.jpg"], "img": "HL4_Nights.jpg"}, {"name": "Kitchen", "imgs": ["ST4_K01_tahdig.jpg", "ST4_K02_pour.jpg", "ST4_K03_ask_chef.jpg", "ST4_K04_dessert.jpg"], "img": "HL4_Kitchen.jpg"}, {"name": "Mornings", "imgs": ["ST4_M01_coffee.jpg", "ST4_M02_brunch.jpg", "ST4_M03_lunch.jpg"], "img": "HL4_Mornings.jpg"}, {"name": "Celebrate", "imgs": ["ST4_C01_celebrate.jpg"], "img": "HL4_Celebrate.jpg"}];
 
 </script>
 <script>
@@ -646,11 +646,12 @@ $('#hl').innerHTML=ST.map((s,i)=>`<button data-s="${i}"><span class="ring"><img 
 $('#hl').onclick=e=>{const b=e.target.closest('[data-s]');if(b)openStory(+b.dataset.s)};
 $('#avatar').onclick=()=>openStory(0);
 let si=0,sT=0,sRaf=0,sPaused=false,sStart=0,sEl=0;const DUR=5000;
-function openStory(i){si=i;$('#prog').innerHTML=ST.map(()=>'<i><b></b></i>').join('');$('#story').classList.add('open');document.body.style.overflow='hidden';showS()}
-function showS(){const s=ST[si];$('#sImg').src=M+s.img;$('#sName').textContent=s.name;[...$('#prog').children].forEach((x,i)=>x.firstChild.style.width=i<si?'100%':'0');sEl=0;sStart=performance.now();sPaused=false;cancelAnimationFrame(sRaf);tick()}
+let hi=0;
+function openStory(i){hi=i;si=0;$('#story').classList.add('open');document.body.style.overflow='hidden';showS()}
+function showS(){const s=ST[hi];$('#prog').innerHTML=s.imgs.map(()=>'<i><b></b></i>').join('');$('#sImg').src=M+s.imgs[si];$('#sName').textContent=s.name;[...$('#prog').children].forEach((x,i)=>x.firstChild.style.width=i<si?'100%':'0');sEl=0;sStart=performance.now();sPaused=false;cancelAnimationFrame(sRaf);tick()}
 function tick(){sRaf=requestAnimationFrame(t=>{if(!sPaused){sEl+=t-sStart}sStart=t;const b=$('#prog').children[si].firstChild;b.style.width=Math.min(100,sEl/DUR*100)+'%';if(sEl>=DUR)sNext();else tick()})}
-function sNext(){if(si<ST.length-1){si++;showS()}else closeStory()}
-function sPrev(){if(si>0){si--;showS()}else showS()}
+function sNext(){if(si<ST[hi].imgs.length-1){si++;showS()}else if(hi<ST.length-1){hi++;si=0;showS()}else closeStory()}
+function sPrev(){if(si>0){si--;showS()}else if(hi>0){hi--;si=ST[hi].imgs.length-1;showS()}else showS()}
 function closeStory(){cancelAnimationFrame(sRaf);$('#story').classList.remove('open');document.body.style.overflow='';$('#avatar').classList.add('seen')}
 $('#tapr').onclick=sNext;$('#tapl').onclick=sPrev;$('#sx').onclick=closeStory;
 $('#sPause').onclick=()=>{sPaused=!sPaused};
