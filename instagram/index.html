@@ -151,12 +151,12 @@ svg{display:block}
     </div>
     <div class="bio">
       <div><b>DéjàVu Dubai</b></div>
-      <div class="cat">Restaurant</div>
-      <div>Alcohol-free dining &amp; live music</div>
-      <div>Breakfast from 9am · Al Manara, Dubai</div>
+      <div class="cat">Restaurant &amp; lounge · Familiar by design</div>
+      <div>Mediterranean table, Iranian touch</div>
+      <div>From the first coffee to the last light</div>
+      <div>Al Manara · Sheikh Zayed Rd · Valet</div>
       <div>🍎 Yalda at DéjàVu · 21.12</div>
-      <div class="fa" dir="rtl" style="text-align:left">شبِ یلدا در دژاوو</div>
-      <a href="#" id="bookLink">🔗 Book a table</a>
+      <a href="#" id="bookLink">↓ Reserve on WhatsApp</a>
     </div>
     <div class="acts"><button class="btn pri" id="follow">Follow</button><button class="btn" id="msgBtn">Message</button><button class="btn" id="shareProfile2">Share profile</button></div>
   </section>
@@ -215,63 +215,242 @@ svg{display:block}
 
 <div class="toast" id="toast"></div>
 <script>
-// DéjàVu Dubai — concept feed. Order: newest first (as Instagram shows it).
+// DéjàVu Dubai concept feed v3. Newest first.
 window.FEED = [
- {id:"R03", type:"reel", pinned:true, video:"R03_yalda_party.mp4", cover:"cover_R03_yalda_party.jpg", date:"21 December",
-  caption:"Yalda, after dark. Pomegranates, the first beat of the daf — and a dance floor that doesn't stop until the longest night does.\n\nشبِ یلدا در دژاوو — انار، دف، و یک مهمانی که تا صبح ادامه دارد.\n\n📍 Al Manara, Dubai · Alcohol-free · Book via link in bio\n#Yalda #شب_یلدا #DejaVuDubai #DubaiNights"},
- {id:"AI6", type:"post", images:["AI6_balloons.jpg"], date:"20 December",
-  caption:"Float into Yalda. 🎈 Somewhere over Dubai, the longest night is already starting.\n\nبه شبِ یلدا خوش آمدید.\n\n21.12 · Tables are limited · link in bio\n#Yalda #DejaVuDubai"},
- {id:"C3", type:"carousel", images:["C3_yalda_01.jpg","C3_yalda_02.jpg","C3_yalda_03.jpg","C3_yalda_04.jpg","C3_yalda_05.jpg","C3_yalda_06.jpg","C3_yalda_07.jpg"], date:"19 December",
-  caption:"The longest night. Two nights in one: Hafez and pomegranates at the table — then the daf takes over. Swipe for the whole evening →\n\nشبِ یلدا · شبِ انار\n\nYalda at DéjàVu · 21 December · Book via link in bio\n#Yalda #شب_یلدا #DejaVuDubai"},
- {id:"AI4", type:"post", images:["AI4_longest_table.jpg"], date:"18 December",
-  caption:"The longest night needs the longest table. Who are you saving a seat for? Tag them. 👇\n\n#Yalda #DejaVuDubai #DubaiEvents"},
- {id:"AI5", type:"post", images:["AI5_daf_eclipse.jpg"], date:"17 December",
-  caption:"One beat. All night. 🥁 Live daf and DJ on Yalda night — 21.12.\n\nبا اولین ضربِ دف شروع می‌شود.\n\n#Yalda #DejaVuDubai"},
- {id:"C5", type:"carousel", images:["C5_yalda_party_01.jpg","C5_yalda_party_02.jpg","C5_yalda_party_03.jpg","C5_yalda_party_04.jpg","C5_yalda_party_05.jpg"], date:"16 December",
-  caption:"Pomegranate everything. A first look at Yalda after dark: DJ, daf, red lights and ruby mocktails until late. Swipe →\n\nشبِ یلدا، این بار مهمانی.\n\nAlcohol-free · Book Yalda via link in bio\n#Yalda #DejaVuDubai #DubaiNightlife"},
- {id:"AI3", type:"post", images:["AI3_seed_galaxy.jpg"], date:"15 December",
-  caption:"Every seed, a star. ✨ 6 days to the longest night.\n\n#Yalda #DejaVuDubai"},
- {id:"R02", type:"reel", video:"R02_day_at_dejavu.mp4", cover:"cover_R02_day_at_dejavu.jpg", date:"14 December",
-  caption:"Morning coffee. A long lunch. Lanterns on. Then the violin walks in. A whole day at DéjàVu, in under a minute. ☀️→🌙\n\nصبحانه · ناهار · شب\n\n📍 Al Manara · Breakfast from 9am\n#DejaVuDubai #DubaiRestaurants"},
- {id:"P3", type:"post", images:["P3_jeweled_rice.jpg"], date:"13 December",
-  caption:"Jewelled rice, slow-cooked lamb, saffron, barberries, pistachio. Some plates don't need a caption. 🫶\n\nمرصع‌پلو\n\n#DejaVuDubai #PersianFood"},
- {id:"R07", type:"reel", video:"R07_dessert_tea.mp4", cover:"cover_R07_dessert_tea.jpg", date:"12 December",
-  caption:"Pistachio ice cream, a glass of tea, a ruby mocktail. The sweet ending. 🍨\n\n#DejaVuDubai #Dessert"},
- {id:"AI2", type:"post", images:["AI2_disco_pomegranate.jpg"], date:"11 December",
-  caption:"Yalda, remixed. 🪩 This year the longest night has a dance floor. 21.12.\n\n#Yalda #DejaVuDubai"},
- {id:"C4", type:"carousel", images:["C4_before_noon_01.jpg","C4_before_noon_02.jpg","C4_before_noon_03.jpg","C4_before_noon_04.jpg","C4_before_noon_05.jpg","C4_before_noon_06.jpg"], date:"10 December",
-  caption:"Before noon. Slow mornings, warm bread, saffron eggs and good coffee. Swipe for the menu mood →\n\nBreakfast from 9am · Al Manara\n#DejaVuDubai #DubaiBreakfast"},
- {id:"R08", type:"reel", video:"R08_weekend_brunch.mp4", cover:"cover_R08_weekend_brunch.jpg", date:"9 December",
-  caption:"Weekend brunch, the way it should be: long table, whole family, nobody in a hurry. ☀️\n\nبرانچ آخر هفته\n\nWeekends from 9am · Book via link in bio\n#DejaVuDubai #DubaiBrunch"},
- {id:"R06", type:"reel", video:"R06_after_you.mp4", cover:"cover_R06_after_you.jpg", date:"8 December",
-  caption:"After you. No — after you. 🙃 Tag the friend who always takes the last piece of tahdig.\n\nتعارف نکنید، ته‌دیگ تمام می‌شود!\n\n#DejaVuDubai #Tahdig"},
- {id:"C2", type:"carousel", images:["C2_the_table_01.jpg","C2_the_table_02.jpg","C2_the_table_03.jpg","C2_the_table_04.jpg","C2_the_table_05.jpg","C2_the_table_06.jpg","C2_the_table_07.jpg","C2_the_table_08.jpg","C2_the_table_09.jpg"], date:"7 December",
-  caption:"Made to be shared. Platters for the whole table — swipe to the last one and tell us your order. →\n\n#DejaVuDubai #PersianFood #DubaiEats"},
- {id:"R04", type:"reel", video:"R04_kitchen.mp4", cover:"cover_R04_kitchen.jpg", date:"6 December",
-  caption:"Before the first plate: fire, flatbread, saffron and patience. Behind the pass at DéjàVu. 🔥\n\n#DejaVuDubai #BehindThePass"},
- {id:"AI1", type:"post", images:["AI1_pomegranate_moon.jpg"], date:"5 December",
-  caption:"The longest night has a new moon. 🌕→🍎 Yalda at DéjàVu · 21.12. Save the date.\n\n#Yalda #DejaVuDubai"},
- {id:"R05", type:"reel", video:"R05_tapes_thursday.mp4", cover:"cover_R05_tapes.jpg", date:"4 December",
-  caption:"DéjàVu Tapes. Every Thursday the cassette comes out. Know it in one note? Drop the song in the comments. 🎶\n\nپنجشنبه‌ها در دژاوو\n\n#DejaVuTapes #DejaVuDubai"},
- {id:"P1", type:"post", images:["P1_portrait.jpg"], date:"3 December",
-  caption:"See who's here tonight. 🌙\n\n#DejaVuDubai"},
- {id:"R09", type:"reel", video:"R09_girls_night.mp4", cover:"cover_R09_girls_night.jpg", date:"2 December",
-  caption:"Girls' night: one secret, two friends, zero chance of keeping it quiet. 🤭 Send this to yours.\n\n#DejaVuDubai #GirlsNight"},
- {id:"C1", type:"carousel", pinned:true, images:["C1_last_night_01.jpg","C1_last_night_02.jpg","C1_last_night_03.jpg","C1_last_night_04.jpg","C1_last_night_05.jpg","C1_last_night_06.jpg","C1_last_night_07.jpg","C1_last_night_08.jpg","C1_last_night_09.jpg"], date:"1 December",
-  caption:"Last night at DéjàVu. Find yourself, tag yourself — and send it to the friend you came with. 📸\n\n#DejaVuDubai #LastNight"},
- {id:"P2", type:"post", images:["P2_arrival.jpg"], date:"30 November",
-  caption:"Doors open. 🚪✨\n\n📍 Al Manara, Dubai\n#DejaVuDubai"},
- {id:"R01", type:"reel", pinned:true, video:"R01_havent_we_met.mp4", cover:"cover_R01_havent_we_met.jpg", date:"29 November",
-  caption:"Haven't we met before? Maybe it was here. Maybe it's about to be. ✨\n\nDubai's night out — zero alcohol, full table, live music.\n\nقبلاً همدیگر را جایی ندیده‌ایم؟\n\n📍 Al Manara · Book via link in bio\n#DejaVuDubai #DubaiNights"}
+{
+"id": "R07",
+"type": "reel",
+"video": "R07_dessert_tea.mp4",
+"cover": "cover_R07_dessert_tea.jpg",
+"date": "22 December",
+"caption": "Pistachio ice cream, a glass of tea, a ruby mocktail. The sweet ending to the longest night. 🍨\n\nنهاية حلوة.\n\n📍 DéjàVu · Al Manara, Sheikh Zayed Rd\nReserve on WhatsApp · link in bio\n#DejaVuDubai #Dessert #DubaiEats"
+},
+{
+"id": "AI6",
+"type": "post",
+"images": [
+"AI6_balloons.jpg"
+],
+"date": "21 December",
+"caption": "Float into Yalda. 🎈 Somewhere over Dubai, the longest night is already starting. See you tonight.\n\nیلدا مبارک. امشب می‌بینیمتان.\n\nLast tables · Reserve on WhatsApp · link in bio\n#Yalda #شب_یلدا #DejaVuDubai"
+},
+{
+"id": "AI5",
+"type": "post",
+"images": [
+"AI5_daf_eclipse.jpg"
+],
+"date": "20 December",
+"caption": "One beat. All night. 🥁 Live daf and DJ, tomorrow night.\n\nبا اولین ضربِ دف شروع می‌شود.\n\nYalda · 21.12 · Reserve on WhatsApp · link in bio\n#Yalda #شب_یلدا #DejaVuDubai"
+},
+{
+"id": "AI4",
+"type": "post",
+"images": [
+"AI4_longest_table.jpg"
+],
+"date": "19 December",
+"caption": "The longest night needs the longest table. Who are you saving a seat for? Tag them. 👇\n\nبلندترین شب، بلندترین میز.\n\n21.12 · Reserve on WhatsApp · link in bio\n#Yalda #شب_یلدا #DejaVuDubai"
+},
+{
+"id": "C5",
+"type": "carousel",
+"images": [
+"C5_yalda_party_01.jpg",
+"C5_yalda_party_02.jpg",
+"C5_yalda_party_03.jpg",
+"C5_yalda_party_04.jpg",
+"C5_yalda_party_05.jpg"
+],
+"date": "18 December",
+"caption": "Pomegranate everything. A first look at Yalda after dark: DJ, daf, red lights and ruby mocktails until late. Swipe →\n\nشبِ یلدا، این بار مهمانی.\n\nAlcohol-free · 21.12\nReserve on WhatsApp · link in bio\n#Yalda #DejaVuDubai #DubaiNightlife"
+},
+{
+"id": "AI2",
+"type": "post",
+"images": [
+"AI2_disco_pomegranate.jpg"
+],
+"date": "17 December",
+"caption": "Yalda, remixed. 🪩 This year the longest night has a dance floor. 21.12.\n\nیلدا، این بار با دی‌جی.\n\nReserve on WhatsApp · link in bio\n#Yalda #شب_یلدا #DejaVuDubai"
+},
+{
+"id": "R06",
+"type": "reel",
+"video": "R06_after_you.mp4",
+"cover": "cover_R06_after_you.jpg",
+"date": "16 December",
+"caption": "After you. No, after you. 🙃 Tag the friend who always takes the last piece of tahdig.\n\nتفضّل… لا، تفضّل أنت!\n\n📍 DéjàVu · Al Manara, Sheikh Zayed Rd\nReserve on WhatsApp · link in bio\n#DejaVuDubai #Tahdig #DubaiEats"
+},
+{
+"id": "AI3",
+"type": "post",
+"images": [
+"AI3_seed_galaxy.jpg"
+],
+"date": "15 December",
+"caption": "Every seed, a star. ✨ 6 days to the longest night.\n\nشش روز تا یلدا.\n\nReserve on WhatsApp · link in bio\n#Yalda #شب_یلدا #DejaVuDubai"
+},
+{
+"id": "P3",
+"type": "post",
+"images": [
+"P3_jeweled_rice.jpg"
+],
+"date": "14 December",
+"caption": "Jewelled rice: saffron, barberries, pistachio, slow-cooked lamb. Some plates don't need a caption. 🫶\n\nالأرز المرصّع.\n\n📍 DéjàVu · Al Manara, Sheikh Zayed Rd\nReserve on WhatsApp · link in bio\n#DejaVuDubai #PersianFood #DubaiEats"
+},
+{
+"id": "R02",
+"type": "reel",
+"video": "R02_day_at_dejavu.mp4",
+"cover": "cover_R02_day_at_dejavu.jpg",
+"date": "13 December",
+"caption": "Morning coffee. A long lunch. Lanterns on. Then the violin walks in. A whole day at DéjàVu, in under a minute. ☀️→🌙\n\nمن القهوة الأولى إلى آخر ضوء.\n\nFrom 9am · 📍 DéjàVu · Al Manara, Sheikh Zayed Rd\nReserve on WhatsApp · link in bio\n#DejaVuDubai #DubaiRestaurants #SheikhZayedRoad"
+},
+{
+"id": "C3",
+"type": "carousel",
+"images": [
+"C3_yalda_01.jpg",
+"C3_yalda_02.jpg",
+"C3_yalda_03.jpg",
+"C3_yalda_04.jpg",
+"C3_yalda_05.jpg",
+"C3_yalda_06.jpg",
+"C3_yalda_07.jpg"
+],
+"date": "12 December",
+"caption": "The longest night, two nights in one: Hafez and pomegranates at the table, then the daf takes over. Swipe for the whole evening →\n\nشبِ یلدا · شبِ انار\n\nYalda at DéjàVu · 21.12\nReserve on WhatsApp · link in bio\n#Yalda #شب_یلدا #DejaVuDubai"
+},
+{
+"id": "R08",
+"type": "reel",
+"video": "R08_weekend_brunch.mp4",
+"cover": "cover_R08_weekend_brunch.jpg",
+"date": "11 December",
+"caption": "Weekend brunch, the way it should be: long table, whole family, nobody in a hurry. ☀️\n\nبرانش نهاية الأسبوع مع العائلة.\n\nWeekends from 9am · 📍 DéjàVu · Al Manara, Sheikh Zayed Rd\nReserve on WhatsApp · link in bio\n#DejaVuDubai #DubaiBrunch #FamilyBrunch"
+},
+{
+"id": "P1",
+"type": "post",
+"images": [
+"P1_portrait.jpg"
+],
+"date": "10 December",
+"caption": "See who's here tonight. 🌙\n\nمن هنا الليلة؟\n\n📍 DéjàVu · Al Manara, Sheikh Zayed Rd\nReserve on WhatsApp · link in bio\n#DejaVuDubai #DubaiNights"
+},
+{
+"id": "R03",
+"type": "reel",
+"video": "R03_yalda_party.mp4",
+"cover": "cover_R03_yalda_party.jpg",
+"date": "9 December",
+"caption": "Yalda, after dark. Pomegranates, the first beat of the daf, and a dance floor that doesn't stop until the longest night does.\n\nشبِ یلدا در دژاوو: انار، دف، و مهمانی تا آخرِ بلندترین شب.\n\n21.12 · Tables are limited\nReserve on WhatsApp · link in bio\n#Yalda #شب_یلدا #DejaVuDubai #DubaiNights",
+"pinned": true
+},
+{
+"id": "R09",
+"type": "reel",
+"video": "R09_girls_night.mp4",
+"cover": "cover_R09_girls_night.jpg",
+"date": "8 December",
+"caption": "Girls' night: one secret, two friends, zero chance of keeping it quiet. 🤭 Send this to yours.\n\nأرسلها لصديقتك.\n\n📍 DéjàVu · Al Manara, Sheikh Zayed Rd\nReserve on WhatsApp · link in bio\n#DejaVuDubai #GirlsNight #DubaiNights"
+},
+{
+"id": "C4",
+"type": "carousel",
+"images": [
+"C4_before_noon_01.jpg",
+"C4_before_noon_02.jpg",
+"C4_before_noon_03.jpg",
+"C4_before_noon_04.jpg",
+"C4_before_noon_05.jpg",
+"C4_before_noon_06.jpg"
+],
+"date": "7 December",
+"caption": "Saffron eggs, warm bread and good coffee: before noon at DéjàVu. Swipe for the morning →\n\nصباحكم أحلى من أول فنجان.\n\nBreakfast from 9am · 📍 DéjàVu · Al Manara, Sheikh Zayed Rd\nReserve on WhatsApp · link in bio\n#DejaVuDubai #DubaiBreakfast #SheikhZayedRoad"
+},
+{
+"id": "R04",
+"type": "reel",
+"video": "R04_kitchen.mp4",
+"cover": "cover_R04_kitchen.jpg",
+"date": "6 December",
+"caption": "Koobideh on the fire, flatbread from the oven, saffron and patience. Before the first plate, behind the pass. 🔥\n\nقبل أول طبق… النار والخبز والزعفران.\n\n📍 DéjàVu · Al Manara, Sheikh Zayed Rd\nReserve on WhatsApp · link in bio\n#DejaVuDubai #BehindThePass #DubaiEats"
+},
+{
+"id": "AI1",
+"type": "post",
+"images": [
+"AI1_pomegranate_moon.jpg"
+],
+"date": "5 December",
+"caption": "The longest night has a new moon. 🌕→🍎 Yalda at DéjàVu · 21.12. Save the date.\n\nشبِ یلدا در دژاوو · ۳۰ آذر\n\nReserve on WhatsApp · link in bio\n#Yalda #شب_یلدا #DejaVuDubai"
+},
+{
+"id": "C1",
+"type": "carousel",
+"images": [
+"C1_last_night_01.jpg",
+"C1_last_night_02.jpg",
+"C1_last_night_03.jpg",
+"C1_last_night_04.jpg",
+"C1_last_night_05.jpg",
+"C1_last_night_06.jpg",
+"C1_last_night_07.jpg",
+"C1_last_night_08.jpg",
+"C1_last_night_09.jpg"
+],
+"date": "4 December",
+"caption": "Last night at DéjàVu. Find yourself, tag yourself, and send it to the friend you came with. 📸\n\nهل كنت معنا الليلة الماضية؟\n\n📍 DéjàVu · Al Manara, Sheikh Zayed Rd\nReserve on WhatsApp · link in bio\n#DejaVuDubai #DubaiNights #ThursdayNight",
+"pinned": true
+},
+{
+"id": "R05",
+"type": "reel",
+"video": "R05_tapes_thursday.mp4",
+"cover": "cover_R05_tapes.jpg",
+"date": "3 December",
+"caption": "DéjàVu Tapes. Every Thursday the cassette comes out. Know it in one note? Drop the song in the comments. 🎶\n\nكل خميس في ديجافو.\n\n📍 DéjàVu · Al Manara, Sheikh Zayed Rd\nReserve on WhatsApp · link in bio\n#DejaVuTapes #DejaVuDubai #DubaiNights"
+},
+{
+"id": "C2",
+"type": "carousel",
+"images": [
+"C2_the_table_01.jpg",
+"C2_the_table_02.jpg",
+"C2_the_table_03.jpg",
+"C2_the_table_04.jpg",
+"C2_the_table_05.jpg",
+"C2_the_table_06.jpg",
+"C2_the_table_07.jpg",
+"C2_the_table_08.jpg",
+"C2_the_table_09.jpg"
+],
+"date": "2 December",
+"caption": "Jewelled rice, koobideh, mezze, warm bread: platters made for the whole table. Swipe to the last one and tell us your order. →\n\nأطباق للمشاركة… من أول لقمة إلى آخرها.\n\n📍 DéjàVu · Al Manara, Sheikh Zayed Rd\nReserve on WhatsApp · link in bio\n#DejaVuDubai #DubaiEats #PersianFood"
+},
+{
+"id": "R01",
+"type": "reel",
+"video": "R01_havent_we_met.mp4",
+"cover": "cover_R01_havent_we_met.jpg",
+"date": "1 December",
+"caption": "Haven't we met before? Maybe it was here. Maybe it's about to be. ✨\n\nألم نلتقِ من قبل؟\n\n📍 DéjàVu · Al Manara, Sheikh Zayed Rd\nReserve on WhatsApp · link in bio\n#DejaVuDubai #DubaiNights #DubaiRestaurants",
+"pinned": true
+},
+{
+"id": "P2",
+"type": "post",
+"images": [
+"P2_arrival.jpg"
+],
+"date": "1 December",
+"caption": "Doors open. The room is ready, the lamps are on, and the table is set. 🚪✨\n\nالأبواب مفتوحة.\n\n📍 DéjàVu · Al Manara, Sheikh Zayed Rd\nReserve on WhatsApp · link in bio\n#DejaVuDubai #DubaiRestaurants #SheikhZayedRoad"
+}
 ];
-window.STORIES = [
- {name:"Tonight", img:"story_S1_tonight.jpg"},
- {name:"Last Night", img:"story_S6_last_night.jpg"},
- {name:"Tapes", img:"story_S3_tapes_poll.jpg"},
- {name:"Yalda", img:"story_S4_yalda_countdown.jpg"},
- {name:"Morning", img:"story_S5_morning_poll.jpg"},
- {name:"Dedicate", img:"story_S2_dedicate.jpg"}
-];
+window.STORIES = [{"name": "Yalda", "img": "story_S4_yalda_countdown.jpg"}, {"name": "Nights", "img": "story_S1_tonight.jpg"}, {"name": "Tapes", "img": "story_S3_tapes_poll.jpg"}, {"name": "Mornings", "img": "story_S5_morning_poll.jpg"}, {"name": "Celebrate", "img": "story_S6_last_night.jpg"}, {"name": "Requests", "img": "story_S2_dedicate.jpg"}];
 
 </script>
 <script>
